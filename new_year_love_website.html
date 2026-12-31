@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b25">
+<title>For My Love ✨</title>
+<style>
+:root{--pink:#ff8fbd;--lav:#c7b5ff;--white:#fff8ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#080b25;color:var(--white);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 110%,#44204f88,transparent 55%),linear-gradient(180deg,#080b25 0%,#11163a 55%,#211638 100%)}
+section{min-height:100svh;padding:90px 22px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative}
+.wrap{width:min(760px,100%);margin:auto}
+.eyebrow{font:600 12px/1.5 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--lav)}
+h1{font-size:clamp(42px,9vw,82px);font-weight:normal;line-height:1.04;margin:18px 0;color:#fff;text-shadow:0 0 28px #ff8fbd66}
+h2{font-size:clamp(30px,6vw,52px);font-weight:normal;margin:0 0 20px}
+p{font-size:clamp(17px,3vw,21px);line-height:1.75;color:#eee5fa}
+.script{font-style:italic;color:#ffc2dc}
+.name{display:inline-block;border-bottom:1px solid #ffb9d6;padding:3px 8px;min-width:100px;outline:none}
+.hint{font:12px Arial,sans-serif;color:#bdb5d7;margin-top:20px}
+.scroll{position:absolute;bottom:30px;left:0;right:0;font:11px Arial,sans-serif;letter-spacing:3px;color:#c8bfdf;animation:bob 1.8s infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+button{border:1px solid #ffc1db;background:#ff9bc4;color:#251027;border-radius:40px;padding:14px 30px;font:600 15px Arial,sans-serif;cursor:pointer;box-shadow:0 0 24px #ff8fbd55;transition:.2s}
+button:hover{transform:translateY(-3px);box-shadow:0 0 32px #ff8fbd99}
+.buttons{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:28px}
+#noBtn{background:transparent;color:#fff;border-color:#8e83ad;box-shadow:none}
+#response{min-height:32px;color:#ffc4dc;font-style:italic;margin-top:20px}
+.card{padding:35px 25px;border:1px solid #ffffff25;background:#ffffff0b;border-radius:24px;backdrop-filter:blur(8px);box-shadow:0 15px 50px #0003}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.photo{border:1px solid #ffffff30;border-radius:20px;padding:12px;background:#ffffff0b}
+.photo img{width:100%;height:260px;object-fit:cover;border-radius:13px;display:block;background:linear-gradient(135deg,#36274d,#8a456d)}
+.photo label{display:inline-block;margin:12px 0 2px;font:12px Arial,sans-serif;color:#ffd0e3;cursor:pointer}
+.photo input{display:none}
+.final{font-size:clamp(20px,4vw,29px);line-height:1.7}
+.heart{font-size:34px;display:inline-block;animation:heartbeat 1.2s infinite}
+@keyframes heartbeat{50%{transform:scale(1.2)}}
+footer{padding:30px;text-align:center;color:#9d94b8;font:11px Arial,sans-serif;letter-spacing:2px}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:5}
+@media(max-width:560px){.photos{grid-template-columns:1fr}.photo img{height:280px}section{padding:75px 20px}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><canvas id="fireworks"></canvas>
+
+<section id="home">
+ <div class="wrap">
+  <div class="eyebrow">A little something for you</div>
+  <h1>For my love,</h1>
+  <p class="script">from your <span class="name" contenteditable="true" spellcheck="false">Your Name</span> ♡</p>
+  <p>One little page, a thousand feelings, and a whole new year waiting for us.</p>
+  <div class="hint">Psst… you can tap “Your Name” to change it.</div>
+ </div>
+ <div class="scroll">SCROLL TO OPEN YOUR SURPRISE ↓</div>
+</section>
+
+<section id="question">
+ <div class="wrap card">
+  <div class="eyebrow">Before the year begins…</div>
+  <h2>Can you spend<br><span class="script">more years</span> with me?</h2>
+  <p>More silly moments, random talks, little arguments, big hugs… and choosing each other, again and again?</p>
+  <div class="buttons">
+   <button id="yesBtn">YES! 💗</button>
+   <button id="noBtn">No 🙈</button>
+  </div>
+  <div id="response"></div>
+ </div>
+</section>
+
+<section id="sweet">
+ <div class="wrap">
+  <div class="eyebrow">A few things I want you to know</div>
+  <h2>My favourite <span class="script">person.</span></h2>
+  <div class="card">
+   <p>Thank you for being a part of my little world.</p>
+   <p>You make ordinary days feel a little more special, and even the smallest moments become memories when they have you in them.</p>
+   <p>I don't need every day to be perfect. I just hope we keep being honest, patient, and kind to each other.</p>
+  </div>
+ </div>
+</section>
+
+<section id="memories">
+ <div class="wrap">
+  <div class="eyebrow">Our little memory corner</div>
+  <h2>Two moments, <span class="script">endless feelings.</span></h2>
+  <p>Tap the photo spaces to add your favourite pictures together.</p>
+  <div class="photos">
+   <div class="photo">
+    <img id="photo1" alt="Your first favourite memory" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23382b50'/%3E%3Ctext x='50%25' y='48%25' text-anchor='middle' fill='%23ffd0e3' font-size='28'%3EOur memory%3C/text%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' fill='%23c7b5ff' font-size='18'%3E♡ Photo 1 ♡%3C/text%3E%3C/svg%3E">
+    <label for="upload1">＋ Change photo 1</label><input id="upload1" type="file" accept="image/*">
+   </div>
+   <div class="photo">
+    <img id="photo2" alt="Your second favourite memory" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23432c4d'/%3E%3Ctext x='50%25' y='48%25' text-anchor='middle' fill='%23ffd0e3' font-size='28'%3EAnother memory%3C/text%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' fill='%23c7b5ff' font-size='18'%3E♡ Photo 2 ♡%3C/text%3E%3C/svg%3E">
+    <label for="upload2">＋ Change photo 2</label><input id="upload2" type="file" accept="image/*">
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="wish">
+ <div class="wrap">
+  <div class="eyebrow">A new chapter begins</div>
+  <h2>Happy New Year, <span class="script">my love!</span></h2>
+  <div class="card">
+   <p class="final">I hope this year brings you peace, happiness, success, and countless reasons to smile. And if life gets difficult sometimes, I hope you remember that you don't have to face every storm alone.</p>
+   <p class="final script">Here's to more sunsets, more laughter, more memories, and more years with you.</p>
+   <div class="heart">❤️</div>
+   <p>Always yours. Happy New Year ✨</p>
+  </div>
+ </div>
+</section>
+<footer>MADE WITH LOVE · JUST FOR YOU ✨</footer>
+
+<script>
+// Twinkling midnight sky
+const sky=document.getElementById('sky'),ctx=sky.getContext('2d');let stars=[];
+function resize(){sky.width=innerWidth*devicePixelRatio;sky.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:150},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.3,a:Math.random(),s:Math.random()*.025+.006}));}
+function twinkle(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){s.a+=s.s;if(s.a>1||s.a<.12)s.s*=-1;ctx.globalAlpha=s.a;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;requestAnimationFrame(twinkle)}resize();addEventListener('resize',resize);twinkle();
+
+// Photo customisation
+function attachUpload(inputId,imgId){document.getElementById(inputId).addEventListener('change',e=>{const f=e.target.files[0];if(f){document.getElementById(imgId).src=URL.createObjectURL(f)}})}
+attachUpload('upload1','photo1');attachUpload('upload2','photo2');
+
+// Playful answer buttons
+const no=document.getElementById('noBtn'),response=document.getElementById('response');
+no.addEventListener('click',()=>{response.textContent='Hmm… think about all our future memories once more? 🥺';no.textContent='Maybe? 😅';});
+document.getElementById('yesBtn').addEventListener('click',()=>{response.textContent='YAY! I’m saving you a place in every tomorrow. 💖';burst();setTimeout(()=>document.getElementById('sweet').scrollIntoView({behavior:'smooth'}),1400)});
+
+// Fireworks
+const fw=document.getElementById('fireworks'),fctx=fw.getContext('2d');let particles=[];
+function fit(){fw.width=innerWidth*devicePixelRatio;fw.height=innerHeight*devicePixelRatio;fctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}fit();addEventListener('resize',fit);
+function burst(){for(let k=0;k<7;k++){let x=innerWidth*(.15+Math.random()*.7),y=innerHeight*(.15+Math.random()*.45);for(let i=0;i<65;i++){let a=Math.PI*2*i/65,v=1.5+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:65,color:['#ff9bc4','#ffe6a8','#c7b5ff','#ffffff'][Math.floor(Math.random()*4)]})}}}
+function animateFW(){fctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;p.life--;fctx.globalAlpha=p.life/65;fctx.fillStyle=p.color;fctx.beginPath();fctx.arc(p.x,p.y,2,0,Math.PI*2);fctx.fill()}fctx.globalAlpha=1;requestAnimationFrame(animateFW)}animateFW();
+</script>
+</body></html>
